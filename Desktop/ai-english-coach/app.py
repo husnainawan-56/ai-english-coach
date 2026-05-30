@@ -1,8 +1,8 @@
+import os
 import gradio as gr
 from groq import Groq
 
-# Paste your API key between the quotes
-client = Groq(api_key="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")
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 def check_english(text):
     response = client.chat.completions.create(
